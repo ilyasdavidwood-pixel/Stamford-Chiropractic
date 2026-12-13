@@ -84,3 +84,102 @@ if ("IntersectionObserver" in window &&
 }
 
 // FAQ uses native <details>, so it also works without JavaScript.
+
+// ========================================
+// PREMIUM SVG ARROWS — ALL DEVICES
+// ========================================
+
+(() => {
+
+    const arrows = {
+        "↗": "M6 18L18 6M7 6H18V17",
+        "→": "M4 12H20M14 6L20 12L14 18",
+        "←": "M20 12H4M10 6L4 12L10 18",
+        "↓": "M12 4V20M6 14L12 20L18 14",
+        "↑": "M12 20V4M6 10L12 4L18 10"
+    };
+
+    function createArrow(symbol) {
+
+        const svg = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "svg"
+        );
+
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("width", "1em");
+        svg.setAttribute("height", "1em");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.5");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+
+        svg.style.display = "inline-block";
+        svg.style.verticalAlign = "-0.125em";
+        svg.style.flexShrink = "0";
+
+        const path = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path"
+        );
+
+        path.setAttribute("d", arrows[symbol]);
+
+        svg.appendChild(path);
+
+        return svg;
+    }
+
+    // Replace standalone decorative arrows.
+
+    document.querySelectorAll("span").forEach(span => {
+
+        const symbol = span.textContent
+            .trim()
+            .replace(/\uFE0F|\uFE0E/g, "");
+
+        if (arrows[symbol] && !span.children.length) {
+            span.replaceChildren(createArrow(symbol));
+        }
+
+    });
+
+    // Replace arrows within link text,
+    // including the footer's Back to top link.
+
+    document.querySelectorAll("a").forEach(link => {
+
+        Array.from(link.childNodes).forEach(node => {
+
+            if (node.nodeType !== Node.TEXT_NODE) return;
+
+            const content = node.textContent;
+
+            if (!/[↗→←↓↑]/.test(content)) return;
+
+            const fragment = document.createDocumentFragment();
+
+            content
+                .replace(/\uFE0F|\uFE0E/g, "")
+                .split(/([↗→←↓↑])/)
+                .forEach(part => {
+
+                    fragment.appendChild(
+                        arrows[part]
+                            ? createArrow(part)
+                            : document.createTextNode(part)
+                    );
+
+                });
+
+            node.replaceWith(fragment);
+
+        });
+
+    });
+
+})();
+
