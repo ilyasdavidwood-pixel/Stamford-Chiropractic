@@ -25,3 +25,42 @@
 @media(max-width:650px){.inner-hero{padding-top:22px}.inner-hero-grid,.cta-grid,.article-grid,.contact-grid,.fee-item{grid-template-columns:1fr;gap:24px}.inner-hero h1{font-size:clamp(3.15rem,12vw,5rem)}.inner-hero-aside{padding:0}.inner-hero .breadcrumbs{margin-bottom:32px}.fee-price{text-align:left}.fee-price strong{font-size:51px}.fee-item{padding:25px 0}.faq-answer{padding:0 10px 20px 42px}.faq-item summary{font-size:22px}.brand img{height:45px}.cta-grid .button{width:100%}}
 
 @media(min-width:651px){.article-grid:has(.faq-list){grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr)}}
+
+
+/* ========================================
+   PREMIUM DIAGONAL ARROWS — iOS FIX
+   ======================================== */
+
+a:not(.hero-link) > span[aria-hidden="true"] {
+    position: relative;
+    font-size: 0 !important;
+    line-height: 0;
+    min-width: 18px;
+    min-height: 18px;
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+}
+
+/* Hide any previously inserted SVG arrows */
+
+a:not(.hero-link) > span[aria-hidden="true"] > svg {
+    display: none !important;
+}
+
+/* Create a clean diagonal vector arrow */
+
+a:not(.hero-link) > span[aria-hidden="true"]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18L18 6M7 6H18V17' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18L18 6M7 6H18V17' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
